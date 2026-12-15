@@ -1,0 +1,66 @@
+name: Create file-by-file commits
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: Branch containing the combined changes
+        required: true
+        default: feature/file-commits
+      base_branch:
+        description: Target base branch
+        required: true
+        default: main
+      output_branch:
+        description: New branch that will receive one commit per file
+        required: true
+        default: file-commits
+      commit_prefix:
+        description: Commit message prefix
+        required: true
+        default: chore
+      dry_run:
+        description: Preview commits without pushing
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  split-commits:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Create file-by-file commits
+        env:
+          SOURCE_BRANCH: ${{ inputs.source_branch }}
+          BASE_BRANCH: ${{ inputs.base_branch }}
+          OUTPUT_BRANCH: ${{ inputs.output_branch }}
+          COMMIT_PREFIX: ${{ inputs.commit_prefix }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(
+            --split
+            --base-ref "$BASE_BRANCH"
+            --source-ref "$SOURCE_BRANCH"
+            --output-branch "$OUTPUT_BRANCH"
+            --prefix "$COMMIT_PREFIX"
+          )
+
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+
+          bash scripts/commit-files.sh "${args[@]}"
