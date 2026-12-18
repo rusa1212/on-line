@@ -24,6 +24,21 @@
 프론트 임시 인증은 [src/AuthContext.jsx](/C:/Users/Lenovo/Desktop/meme/on-line/frontend/src/AuthContext.jsx)의 로컬 저장소 기반 데모이며 실제 보안 인증이 아닙니다.
 실제 로그인·세션·토큰 검증과 서버 권한 처리는 백엔드 인증 작업 단계에서 구현해야 합니다.
 
+### 2-2 캐릭터 생성소 진행 현황
+
+- 완료: 체형, 피부색, 머리 모양과 색상, 눈, 의상, 하의, 신발, 액세서리, 배경 옵션
+- 완료: 옵션 선택에 따른 캐릭터 미리보기 상태
+- 완료: 랜덤 생성과 기본값 복원
+- 완료: 액세서리 복수 선택 및 일부 미리보기 표현
+- 완료: 프론트 공통 API 클라이언트를 통한 캐릭터 저장 요청
+- 완료: 백엔드 임시 인메모리 캐릭터 저장 엔드포인트
+- 후속 필요: 데이터베이스 저장 및 조회/수정 API, 저장 데이터 불러오기, 장비 충돌 규칙 검증
+
+현재 캐릭터 저장은 데이터베이스가 아닌 백엔드 프로세스 메모리에 임시 저장되므로 서버 재시작 시 초기화됩니다.
+
+캐릭터 옵션 데이터는 [characterOptions.js](/C:/Users/Lenovo/Desktop/meme/on-line/frontend/src/characterOptions.js)에 있으며,
+생성소 화면은 [CharacterPage.jsx](/C:/Users/Lenovo/Desktop/meme/on-line/frontend/src/pages/CharacterPage.jsx)에 있습니다.
+
 ## 2. 프론트엔드 추가 작업
 
 ### 2.1 필수 기반 작업
