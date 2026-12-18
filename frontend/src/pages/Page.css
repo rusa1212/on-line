@@ -286,13 +286,157 @@
   font-size: 14px;
 }
 
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.room-canvas {
+  position: relative;
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid #ded5cc;
+  border-radius: 24px;
+  background: #f9efdc;
+}
+
+.room-window {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  left: 48px;
+  top: 38px;
+  border: 12px solid #fff;
+  background: linear-gradient(#add9e6 55%, #81b88b 56%);
+  box-shadow: 0 8px 20px rgba(48, 42, 38, 0.12);
+}
+
+.room-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58%;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.18) 25%, transparent 25%) 0 0/52px 52px,
+    #d6b98f;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+
+.room-furniture {
+  position: absolute;
+  z-index: 3;
+  width: 78px;
+  height: 78px;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 36px;
+  box-shadow: 0 8px 18px rgba(48, 42, 38, 0.12);
+  cursor: grab;
+  transition: border-color 120ms ease;
+}
+
+.room-furniture.selected {
+  border-color: #ef7d63;
+  box-shadow: 0 0 0 4px rgba(239, 125, 99, 0.18), 0 8px 18px rgba(48, 42, 38, 0.12);
+}
+
+.furniture-rug {
+  width: 130px;
+  height: 54px;
+  color: #ef7d63;
+  background: #f4c8b9;
+  font-size: 40px;
+}
+
+.room-controls {
+  display: grid;
+  align-content: start;
+  gap: 18px;
+}
+
+.room-controls section {
+  padding: 18px;
+  border: 1px solid #ded5cc;
+  border-radius: 16px;
+  background: white;
+}
+
+.room-controls h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.furniture-catalog {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.furniture-catalog button {
+  min-height: 76px;
+  display: grid;
+  place-items: center;
+  gap: 4px;
+  border: 1px solid #ded5cc;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: #302a26;
+  font-size: 12px;
+}
+
+.furniture-catalog button span {
+  font-size: 28px;
+}
+
+.nudge-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 38px);
+  gap: 4px;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.nudge-controls button {
+  height: 34px;
+}
+
+.nudge-controls button:first-child {
+  grid-column: 2;
+}
+
+.selected-controls > button,
+.room-save {
+  border: 0;
+  border-radius: 9px;
+  background: #302a26;
+  color: white;
+  padding: 10px 12px;
+  margin: 3px;
+  font-weight: 700;
+}
+
+.selected-controls .danger-action {
+  background: #b42318;
+}
+
+.room-save {
+  padding: 14px;
+  background: #ef7d63;
+}
+
 @media (max-width: 800px) {
   .page-grid,
   .character-layout,
-  .studio-layout {
+  .studio-layout,
+  .room-layout {
     grid-template-columns: 1fr;
   }
 
   .character-stage { min-height: 420px; }
   .option-list { grid-template-columns: 1fr; }
+  .room-canvas { min-height: 420px; }
 }
