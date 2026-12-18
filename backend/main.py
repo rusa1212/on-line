@@ -29,7 +29,12 @@ class CharacterPayload(BaseModel):
     background: str
 
 
+class RoomPayload(BaseModel):
+    furniture: list[dict]
+
+
 characters: list[dict] = []
+rooms: dict[str, dict] = {}
 
 
 @app.get("/api/health")
@@ -42,4 +47,16 @@ def save_character(character: CharacterPayload):
     saved = character.model_dump()
     saved["characterId"] = f"char-{len(characters) + 1}"
     characters.append(saved)
+    return saved
+
+
+@app.get("/api/rooms/default")
+def load_default_room():
+    return rooms.get("default", {"furniture": []})
+
+
+@app.put("/api/rooms/default")
+def save_default_room(room: RoomPayload):
+    saved = room.model_dump()
+    rooms["default"] = saved
     return saved
