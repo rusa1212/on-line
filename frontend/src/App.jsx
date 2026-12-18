@@ -1,6 +1,9 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import './App.css'
+import { api } from './api'
+import { useAuth } from './AuthContext'
+import ProtectedRoute from './components/ProtectedRoute'
 import HomePage from './pages/HomePage'
 import CharacterPage from './pages/CharacterPage'
 import MyRoomPage from './pages/MyRoomPage'
@@ -11,45 +14,63 @@ import AdminPage from './pages/AdminPage'
 
 function Layout() {
   const [apiStatus, setApiStatus] = useState('checking')
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { user, logout } = useAuth()
 
   useEffect(() => {
-    fetch('http://localhost:8000/api/health')
-      .then((response) => {
-        if (!response.ok) throw new Error('API request failed')
-        return response.json()
-      })
-      .then((data) => setApiStatus(data.status))
+    api.health()
+      .then((data) => setApiStatus(data.status || 'ok'))
       .catch(() => setApiStatus('offline'))
   }, [])
 
+  const closeMenu = () => setMenuOpen(false)
+
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <header className="topbar">
-        <NavLink className="brand" to="/">on-line</NavLink>
-        <nav aria-label="주요 메뉴">
-          <NavLink to="/">홈</NavLink>
-          <NavLink to="/character">캐릭터</NavLink>
-          <NavLink to="/room">마이룸</NavLink>
-          <NavLink to="/town">광장</NavLink>
-          <NavLink to="/shop">상점</NavLink>
+        <NavLink className="brand" to="/" onClick={closeMenu}>on-line</NavLink>
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          메뉴
+        </button>
+        <nav id="main-navigation" className={menuOpen ? 'open' : ''} aria-label="주요 메뉴">
+          <NavLink to="/" onClick={closeMenu}>홈</NavLink>
+          <NavLink to="/character" onClick={closeMenu}>캐릭터</NavLink>
+          <NavLink to="/room" onClick={closeMenu}>마이룸</NavLink>
+          <NavLink to="/town" onClick={closeMenu}>광장</NavLink>
+          <NavLink to="/shop" onClick={closeMenu}>상점</NavLink>
         </nav>
-        <NavLink className="login-button" to="/login">로그인</NavLink>
+        {user ? (
+          <button className="login-button" type="button" onClick={logout}>
+            {user.email} · 로그아웃
+          </button>
+        ) : (
+          <NavLink className="login-button" to="/login">로그인</NavLink>
+        )}
       </header>
 
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/character" element={<CharacterPage />} />
-        <Route path="/room" element={<MyRoomPage />} />
-        <Route path="/town" element={<TownPage />} />
-        <Route path="/shop" element={<ShopPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/admin" element={<AdminPage />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <div id="main-content">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/character" element={<CharacterPage />} />
+          <Route path="/room" element={<MyRoomPage />} />
+          <Route path="/town" element={<TownPage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/admin" element={<ProtectedRoute roles={['admin']}><AdminPage /></ProtectedRoute>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
 
       <footer>
         <span>API 상태: {apiStatus}</span>
-        <NavLink to="/admin">관리자 콘솔</NavLink>
+        {user?.role === 'admin' && <NavLink to="/admin">관리자 콘솔</NavLink>}
         <span>on-line MVP</span>
       </footer>
     </div>

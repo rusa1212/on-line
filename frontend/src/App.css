@@ -15,6 +15,25 @@
   padding: 0 28px;
 }
 
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -48px;
+  z-index: 100;
+  background: #302a26;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
 .brand {
   color: #302a26;
   font-size: 24px;
@@ -238,13 +257,65 @@ footer a {
   color: #746a63;
 }
 
+.loading-state {
+  max-width: 1180px;
+  margin: 40px auto;
+  padding: 24px;
+  text-align: center;
+  color: #746a63;
+}
+
+:focus-visible {
+  outline: 3px solid #ef7d63;
+  outline-offset: 3px;
+}
+
 @media (max-width: 800px) {
   .topbar {
-    grid-template-columns: 1fr auto;
+    height: auto;
+    min-height: 76px;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: block;
+    border: 1px solid #ded5cc;
+    border-radius: 999px;
+    background: white;
+    padding: 8px 12px;
   }
 
   .topbar nav {
     display: none;
+    position: absolute;
+    top: 68px;
+    left: 28px;
+    right: 28px;
+    z-index: 20;
+    flex-direction: column;
+    gap: 0;
+    padding: 12px;
+    background: white;
+    border: 1px solid #ded5cc;
+    border-radius: 14px;
+    box-shadow: 0 16px 40px rgba(48, 42, 38, 0.14);
+  }
+
+  .topbar nav.open {
+    display: flex;
+  }
+
+  .topbar nav a {
+    padding: 12px;
+  }
+
+  .login-button {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .hero {
@@ -269,5 +340,10 @@ footer a {
   .feature-grid a {
     border-right: 0;
     border-bottom: 1px solid #554d47;
+  }
+
+  footer {
+    gap: 12px;
+    flex-wrap: wrap;
   }
 }
