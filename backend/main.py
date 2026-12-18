@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
 
 app = FastAPI(
     title="On-line Community API",
@@ -15,6 +16,30 @@ app.add_middleware(
 )
 
 
+class CharacterPayload(BaseModel):
+    preset: str
+    skin: str
+    hair: str
+    hairColor: str
+    eyes: str
+    outfit: str
+    pants: str
+    shoes: str
+    accessories: list[str] = []
+    background: str
+
+
+characters: list[dict] = []
+
+
 @app.get("/api/health")
 def health():
     return {"status": "ok", "service": "on-line-api"}
+
+
+@app.post("/api/characters", status_code=201)
+def save_character(character: CharacterPayload):
+    saved = character.model_dump()
+    saved["characterId"] = f"char-{len(characters) + 1}"
+    characters.append(saved)
+    return saved
