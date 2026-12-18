@@ -84,6 +84,18 @@
   font-weight: 800;
 }
 
+.form-error {
+  color: #b42318;
+  margin: 0;
+  font-size: 14px;
+}
+
+.auth-help {
+  color: #746a63;
+  margin-top: 16px;
+  font-size: 14px;
+}
+
 .character-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
