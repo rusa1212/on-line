@@ -24,4 +24,9 @@ export const api = {
     method: 'POST',
     body: JSON.stringify(character),
   }),
+  loadRoom: () => apiRequest('/api/rooms/default'),
+  saveRoom: (furniture) => apiRequest('/api/rooms/default', {
+    method: 'PUT',
+    body: JSON.stringify({ furniture }),
+  }),
 }
