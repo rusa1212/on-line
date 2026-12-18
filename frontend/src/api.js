@@ -20,4 +20,8 @@ export async function apiRequest(path, options = {}) {
 
 export const api = {
   health: () => apiRequest('/api/health'),
+  saveCharacter: (character) => apiRequest('/api/characters', {
+    method: 'POST',
+    body: JSON.stringify(character),
+  }),
 }
