@@ -39,6 +39,18 @@
 캐릭터 옵션 데이터는 [characterOptions.js](/C:/Users/Lenovo/Desktop/meme/on-line/frontend/src/characterOptions.js)에 있으며,
 생성소 화면은 [CharacterPage.jsx](/C:/Users/Lenovo/Desktop/meme/on-line/frontend/src/pages/CharacterPage.jsx)에 있습니다.
 
+### 2-4 마이룸 진행 현황
+
+- 완료: 마이룸 가구 카탈로그와 방 편집 캔버스
+- 완료: 가구 추가, 선택, 드래그 배치
+- 완료: 선택 가구 방향키 이동 및 45도 회전
+- 완료: 선택 가구 제거
+- 완료: 방 구성 저장 및 불러오기 프론트 연동
+- 완료: FastAPI 임시 인메모리 방 저장/조회 엔드포인트
+- 후속 필요: 영속 데이터베이스 저장, 방 구성별 소유자 검증, 가구 구매/보유 데이터 연동
+
+현재 방 구성은 백엔드 프로세스 메모리에 임시 저장되므로 서버 재시작 시 초기화됩니다.
+
 ## 2. 프론트엔드 추가 작업
 
 ### 2.1 필수 기반 작업
